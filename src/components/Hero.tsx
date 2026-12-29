@@ -11,26 +11,26 @@ export function Hero() {
         <div>
           <div className="hero-badge">
             <span className="eyebrow-dot" aria-hidden="true" />
-            DIGITAL TECHNOLOGY &amp; GROWTH AGENCY
+            ZENRISE DIGITECH PVT. LTD. — BANGALORE
           </div>
 
           <h1 className="hero-title">
-            Engineering Digital Growth.{' '}
-            <span className="hero-title-accent">Igniting</span> Modern Brands.
+            Turning Digital Ambitions Into{' '}
+            <span className="hero-title-accent">Measurable Growth.</span>
           </h1>
 
           <p className="hero-subtitle">
-            Zenrise DigiTech builds high-converting websites, precision performance marketing, and
-            AI-powered lead generation systems designed to help ambitious businesses scale with clarity.
+            We combine technology, creativity and data-driven marketing to build powerful digital
+            experiences and accelerate business growth.
           </p>
 
           <div className="hero-ctas">
             <a href="#contact" className="btn btn-primary">
-              Start Your Project
+              Let&apos;s Build Together
               <ArrowUpRight size={18} aria-hidden="true" />
             </a>
             <a href="#services" className="btn btn-secondary-dark">
-              Explore Services
+              Explore Our Services
               <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
@@ -38,15 +38,15 @@ export function Hero() {
           <div className="hero-pillars-strip">
             <div className="hero-pillar-item">
               <Zap size={16} aria-hidden="true" />
-              <span>Full-Stack Web Engineering</span>
+              <span>Technology-Led Execution</span>
             </div>
             <div className="hero-pillar-item">
               <Sparkles size={16} aria-hidden="true" />
-              <span>AI Marketing Automation</span>
+              <span>Creative Excellence</span>
             </div>
             <div className="hero-pillar-item">
               <Layers size={16} aria-hidden="true" />
-              <span>Performance &amp; Lead Systems</span>
+              <span>Data-Driven Marketing</span>
             </div>
           </div>
         </div>
@@ -59,7 +59,7 @@ export function Hero() {
 
             <div className="floating-chip floating-chip--top">
               <Sparkles size={14} color="#FF522A" />
-              <span>AI-Driven Pipelines</span>
+              <span>AI Marketing Automation</span>
             </div>
 
             <div className="hero-stage-card">
@@ -69,28 +69,28 @@ export function Hero() {
                   <span />
                   <span />
                 </div>
-                <span className="hero-stage-tag">ZENRISE GROWTH SYSTEM</span>
+                <span className="hero-stage-tag">INTEGRATED GROWTH</span>
               </div>
 
               <div className="hero-stage-list">
                 <div className="hero-stage-row">
-                  <strong>Web Experience &amp; UX</strong>
+                  <strong>Web Design &amp; Engineering</strong>
                   <span>Conversion-First</span>
                 </div>
                 <div className="hero-stage-row">
-                  <strong>Search &amp; Paid Media</strong>
-                  <span>SEO + Google/Meta</span>
+                  <strong>SEO, Google &amp; Meta Ads</strong>
+                  <span>Full-Funnel</span>
                 </div>
                 <div className="hero-stage-row">
-                  <strong>Automation &amp; Leads</strong>
-                  <span>24/7 Routing</span>
+                  <strong>AI &amp; Lead Generation</strong>
+                  <span>Automated</span>
                 </div>
               </div>
             </div>
 
             <div className="floating-chip floating-chip--bottom">
               <Zap size={14} color="#FF522A" />
-              <span>Built for Speed &amp; Scale</span>
+              <span>Performance-Driven</span>
             </div>
           </div>
         </div>

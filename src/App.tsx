@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { PaperBurnTransition } from './components/PaperBurnTransition';
 import { Services } from './components/Services';
 import { WhyZenrise } from './components/WhyZenrise';
 import { Process } from './components/Process';
 import { Showcase } from './components/Showcase';
+import { AboutZenrise } from './components/AboutZenrise';
 import { ContactCTA } from './components/ContactCTA';
 import { Footer } from './components/Footer';
 
@@ -22,12 +24,12 @@ export function App() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     );
 
     revealEls.forEach((el) => revealObserver.observe(el));
 
-    const sectionIds = ['home', 'services', 'about', 'process', 'contact'];
+    const sectionIds = ['home', 'services', 'why-zenrise', 'process', 'showcase', 'about', 'contact'];
     const sectionEls = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -56,11 +58,12 @@ export function App() {
       <Navbar activeSection={activeSection} />
       <main>
         <Hero />
-        <div className="ember-divider" aria-hidden="true" />
+        <PaperBurnTransition />
         <Services />
         <WhyZenrise />
         <Process />
         <Showcase />
+        <AboutZenrise />
         <ContactCTA />
       </main>
       <Footer />

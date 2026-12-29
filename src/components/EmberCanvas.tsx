@@ -12,6 +12,17 @@ interface EmberParticle {
   isSpark: boolean;
 }
 
+interface SmokeWisp {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  alpha: number;
+  life: number;
+  maxLife: number;
+}
+
 export function EmberCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -26,10 +37,12 @@ export function EmberCanvas() {
     if (!ctx) return;
 
     let animationFrameId = 0;
+    let isVisible = true;
     let width = 0;
     let height = 0;
     const pointer = { x: 0.5, y: 0.5 };
     const particles: EmberParticle[] = [];
+    const smokeWisps: SmokeWisp[] = [];
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -41,13 +54,13 @@ export function EmberCanvas() {
     };
 
     const createParticle = (initial = false): EmberParticle => {
-      const isSpark = Math.random() > 0.72;
+      const isSpark = Math.random() > 0.68;
       const maxLife = 120 + Math.random() * 140;
       return {
         x: Math.random() * (width || 1200),
-        y: initial ? Math.random() * (height || 800) : (height || 800) + 12,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: -(0.35 + Math.random() * (isSpark ? 1.1 : 0.65)),
+        y: initial ? Math.random() * (height || 800) : (height || 800) + 14,
+        vx: (Math.random() - 0.5) * 0.48,
+        vy: -(0.38 + Math.random() * (isSpark ? 1.15 : 0.68)),
         radius: isSpark ? 1.1 + Math.random() * 1.4 : 1.8 + Math.random() * 2.2,
         alpha: 0.25 + Math.random() * 0.55,
         life: initial ? Math.random() * maxLife : 0,
@@ -56,11 +69,27 @@ export function EmberCanvas() {
       };
     };
 
+    const createSmoke = (initial = false): SmokeWisp => {
+      const maxLife = 240 + Math.random() * 180;
+      return {
+        x: (width || 1200) * (0.2 + Math.random() * 0.75),
+        y: initial ? Math.random() * (height || 800) : (height || 800) + 60,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -(0.18 + Math.random() * 0.28),
+        radius: 55 + Math.random() * 90,
+        alpha: 0.03 + Math.random() * 0.045,
+        life: initial ? Math.random() * maxLife : 0,
+        maxLife,
+      };
+    };
+
     resize();
-    const count = width < 640 ? 24 : 44;
-    for (let i = 0; i < count; i++) {
-      particles.push(createParticle(true));
-    }
+    const isMobile = width < 640;
+    const emberCount = isMobile ? 22 : 42;
+    const smokeCount = isMobile ? 5 : 9;
+
+    for (let i = 0; i < emberCount; i++) particles.push(createParticle(true));
+    for (let i = 0; i < smokeCount; i++) smokeWisps.push(createSmoke(true));
 
     const handlePointerMove = (event: PointerEvent) => {
       if (!width || !height) return;
@@ -68,9 +97,53 @@ export function EmberCanvas() {
       pointer.y = event.clientY / height;
     };
 
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible && animationFrameId === 0) {
+          animationFrameId = window.requestAnimationFrame(render);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    visibilityObserver.observe(canvas);
+
     const render = () => {
+      if (!isVisible) {
+        animationFrameId = 0;
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
 
+      // Soft cinematic smoke plumes
+      for (let i = 0; i < smokeWisps.length; i++) {
+        const s = smokeWisps[i];
+        s.life += 1;
+        s.x += s.vx + (pointer.x - 0.5) * 0.08;
+        s.y += s.vy;
+        s.radius += 0.12;
+
+        const progress = s.life / s.maxLife;
+        const fade = progress < 0.25 ? progress / 0.25 : 1 - (progress - 0.25) / 0.75;
+        const currentAlpha = Math.max(0, s.alpha * fade);
+
+        const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.radius);
+        grad.addColorStop(0, `rgba(255, 110, 72, ${currentAlpha})`);
+        grad.addColorStop(0.55, `rgba(180, 180, 190, ${currentAlpha * 0.45})`);
+        grad.addColorStop(1, 'rgba(20, 20, 20, 0)');
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        if (s.life >= s.maxLife || s.y < -s.radius) {
+          smokeWisps[i] = createSmoke(false);
+        }
+      }
+
+      // Glowing fire sparks and rising embers
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.life += 1;
@@ -84,7 +157,7 @@ export function EmberCanvas() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = p.isSpark
-          ? `rgba(255, 168, 130, ${currentAlpha})`
+          ? `rgba(255, 175, 130, ${currentAlpha})`
           : `rgba(255, 82, 42, ${currentAlpha})`;
         ctx.fill();
 
@@ -101,7 +174,8 @@ export function EmberCanvas() {
     animationFrameId = window.requestAnimationFrame(render);
 
     return () => {
-      window.cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
+      visibilityObserver.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', handlePointerMove);
     };

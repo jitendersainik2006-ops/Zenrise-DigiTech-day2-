@@ -58,7 +58,7 @@ export function Navbar({ activeSection }: NavbarProps) {
 
           <div className="nav-actions">
             <a href="#contact" className="btn btn-primary nav-desktop-cta">
-              Start a Project
+              Let&apos;s Talk
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
 
@@ -99,7 +99,7 @@ export function Navbar({ activeSection }: NavbarProps) {
             style={{ width: '100%' }}
             onClick={() => setMobileOpen(false)}
           >
-            Start a Project
+            Let&apos;s Talk
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </div>

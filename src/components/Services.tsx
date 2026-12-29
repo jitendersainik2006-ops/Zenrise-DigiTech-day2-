@@ -10,6 +10,7 @@ import {
   Video,
 } from 'lucide-react';
 import { SERVICES, type ServiceItem } from '../data/siteData';
+import { TiltCard } from './TiltCard';
 
 const ICON_MAP: Record<ServiceItem['iconName'], typeof Globe> = {
   globe: Globe,
@@ -30,10 +31,10 @@ export function Services() {
           <div>
             <span className="eyebrow">
               <span className="eyebrow-dot" aria-hidden="true" />
-              CORE CAPABILITIES
+              OUR SERVICES
             </span>
             <h2 className="section-heading">
-              Integrated Digital Services Built for Momentum
+              Integrated Digital Capabilities Built for Growth
             </h2>
           </div>
           <p className="section-lead" style={{ color: 'var(--zr-text-secondary)' }}>
@@ -46,7 +47,7 @@ export function Services() {
           {SERVICES.map((service) => {
             const IconComponent = ICON_MAP[service.iconName];
             return (
-              <article key={service.id} className="service-card reveal">
+              <TiltCard key={service.id} className="service-card reveal">
                 <div>
                   <div
                     style={{
@@ -70,7 +71,7 @@ export function Services() {
                   <span>{service.category}</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </div>
-              </article>
+              </TiltCard>
             );
           })}
         </div>

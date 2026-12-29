@@ -1,50 +1,76 @@
 import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
-import { SHOWCASE_BLUEPRINTS } from '../data/siteData';
+import { CheckCircle2, Sparkles } from 'lucide-react';
+import { SHOWCASE_CONCEPTS } from '../data/siteData';
+import { GlassShatterLayer } from './GlassShatterLayer';
 
 export function Showcase() {
-  const [selectedId, setSelectedId] = useState(SHOWCASE_BLUEPRINTS[0].id);
-  const active = SHOWCASE_BLUEPRINTS.find((b) => b.id === selectedId) ?? SHOWCASE_BLUEPRINTS[0];
+  const [selectedId, setSelectedId] = useState(SHOWCASE_CONCEPTS[0].id);
+  const [shatterKey, setShatterKey] = useState(0);
+
+  const active = SHOWCASE_CONCEPTS.find((b) => b.id === selectedId) ?? SHOWCASE_CONCEPTS[0];
+
+  const handleSelectTab = (id: string) => {
+    if (id === selectedId) return;
+    setSelectedId(id);
+    setShatterKey((k) => k + 1);
+  };
 
   return (
-    <section className="showcase-section" aria-labelledby="showcase-heading">
+    <section id="showcase" className="showcase-section" aria-labelledby="showcase-heading">
       <div className="container">
-        <div className="reveal">
-          <span className="eyebrow">
-            <span className="eyebrow-dot" aria-hidden="true" />
-            DIGITAL SOLUTIONS SHOWCASE
-          </span>
-          <h2 id="showcase-heading" className="section-heading">
-            Interactive Solution Blueprints
-          </h2>
-          <p className="section-lead" style={{ color: 'var(--zr-text-secondary)', marginBottom: '2rem' }}>
-            Explore how Zenrise DigiTech structures websites, AI automation workflows, and paid
-            acquisition systems for modern businesses.
+        <div className="section-header-row reveal" style={{ marginBottom: '2rem' }}>
+          <div>
+            <span className="eyebrow">
+              <span className="eyebrow-dot" aria-hidden="true" />
+              CREATIVE SHOWCASE
+            </span>
+            <h2 id="showcase-heading" className="section-heading">
+              Interactive Solution Previews
+            </h2>
+          </div>
+          <p className="section-lead" style={{ color: 'var(--zr-text-secondary)' }}>
+            Explore how Zenrise DigiTech architects web experiences, AI automation workflows, and
+            paid acquisition systems. Switch tabs to trigger the glass-shatter transition.
           </p>
         </div>
 
-        <div className="showcase-tabs" role="tablist" aria-label="Solution Blueprints">
-          {SHOWCASE_BLUEPRINTS.map((blueprint) => (
-            <button
-              key={blueprint.id}
-              type="button"
-              role="tab"
-              aria-selected={blueprint.id === active.id}
-              className={`showcase-tab ${blueprint.id === active.id ? 'is-active' : ''}`}
-              onClick={() => setSelectedId(blueprint.id)}
-            >
-              {blueprint.tabLabel}
-            </button>
-          ))}
+        <div className="showcase-controls">
+          <div className="showcase-tabs" role="tablist" aria-label="Creative Exploration Concepts">
+            {SHOWCASE_CONCEPTS.map((concept) => (
+              <button
+                key={concept.id}
+                type="button"
+                role="tab"
+                aria-selected={concept.id === active.id}
+                className={`showcase-tab ${concept.id === active.id ? 'is-active' : ''}`}
+                onClick={() => handleSelectTab(concept.id)}
+              >
+                {concept.tabLabel}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-secondary-light"
+            style={{ padding: '0.6rem 1.15rem', minHeight: '40px', fontSize: '0.85rem' }}
+            onClick={() => setShatterKey((k) => k + 1)}
+          >
+            <Sparkles size={15} color="#FF522A" aria-hidden="true" />
+            Replay Glass Shatter
+          </button>
         </div>
 
         <div className="showcase-panel reveal" role="tabpanel">
+          <GlassShatterLayer shatterKey={shatterKey} />
+
           <div>
+            <span className="showcase-concept-badge">{active.badge}</span>
             <h3
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(1.5rem, 2.5vw, 2rem)',
-                margin: '0 0 0.85rem',
+                margin: '0.65rem 0 0.85rem',
                 lineHeight: 1.2,
               }}
             >
@@ -91,7 +117,7 @@ export function Showcase() {
           <div className="showcase-mockup">
             <div className="mockup-topbar">
               <span>{active.mockupHeader}</span>
-              <span style={{ color: '#FF522A' }}>ARCHITECTURE PREVIEW</span>
+              <span style={{ color: '#FF522A' }}>{active.badge.toUpperCase()}</span>
             </div>
             <div className="mockup-nodes">
               {active.nodes.map((node) => (
