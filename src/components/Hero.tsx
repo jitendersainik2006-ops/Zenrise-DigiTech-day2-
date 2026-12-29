@@ -1,9 +1,35 @@
+import { useRef } from 'react';
 import { ArrowRight, ArrowUpRight, Layers, Sparkles, Zap } from 'lucide-react';
 import { EmberCanvas } from './EmberCanvas';
 
 export function Hero() {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
+  const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    stage.style.transform = `perspective(1200px) rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg)`;
+  };
+
+  const handleHeroPointerLeave = () => {
+    const stage = stageRef.current;
+    if (stage) stage.style.transform = '';
+  };
+
   return (
-    <section id="home" className="hero-section">
+    <section
+      id="home"
+      className="hero-section"
+      onPointerMove={handleHeroPointerMove}
+      onPointerLeave={handleHeroPointerLeave}
+    >
+      <div className="hero-grid-lines" aria-hidden="true" />
       <div className="hero-atmosphere" aria-hidden="true" />
       <EmberCanvas />
 
@@ -52,7 +78,7 @@ export function Hero() {
         </div>
 
         <div className="hero-visual-stage" aria-hidden="true">
-          <div className="orbital-core">
+          <div ref={stageRef} className="orbital-core hero-parallax-core">
             <div className="orbital-sun-glow" />
             <div className="orbital-ring orbital-ring--outer" />
             <div className="orbital-ring orbital-ring--mid" />

@@ -1425,3 +1425,122 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* Hero Architectural Grid & 3D Parallax Polish */
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 70% at 62% 45%, #000 35%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 62% 45%, #000 35%, transparent 85%);
+}
+
+.hero-parallax-core {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Specular Sheen on 3D Service Cards */
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 82, 42, 0.1),
+    transparent 65%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.service-card:hover::after {
+  opacity: 1;
+}
+
+/* Paper Burn Rising Micro-Sparks */
+.paper-burn-seam {
+  height: 68px;
+}
+
+.paper-burn-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.burn-spark {
+  position: absolute;
+  bottom: 22px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #FF8E72;
+  box-shadow: 0 0 8px #FF522A;
+  animation: burnSparkRise 2.4s ease-out infinite;
+}
+
+@keyframes burnSparkRise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.2);
+  }
+}
+
+/* Glass Shatter Impact Ring & 3D Shards */
+.glass-impact-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 82, 42, 0.75);
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: glassShockwave 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes glassShockwave {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(14);
+  }
+}
+
+.glass-shard {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 82, 42, 0.16) 45%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  animation: glassShatterFly3D 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes glassShatterFly3D {
+  0% {
+    opacity: 0.94;
+    transform: perspective(800px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(800px) translate3d(var(--tx), var(--ty), 60px) rotateX(var(--rx, 10deg)) rotateY(var(--ry, -10deg)) rotate(var(--rot)) scale(0.82);
+  }
+}

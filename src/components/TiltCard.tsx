@@ -20,6 +20,8 @@ export function TiltCard({ children, className = '' }: TiltCardProps) {
     const rotateY = (px - 0.5) * 9;
     const rotateX = (0.5 - py) * 9;
 
+    el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
     el.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
   };
 
@@ -27,6 +29,8 @@ export function TiltCard({ children, className = '' }: TiltCardProps) {
     const el = cardRef.current;
     if (!el) return;
     el.style.transform = '';
+    el.style.removeProperty('--mx');
+    el.style.removeProperty('--my');
   };
 
   return (

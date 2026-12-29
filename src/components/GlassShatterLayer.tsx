@@ -3,17 +3,18 @@ interface GlassShatterLayerProps {
 }
 
 const SHARDS = [
-  { clip: 'polygon(0% 0%, 34% 0%, 22% 44%, 0% 32%)', tx: '-42px', ty: '-36px', rot: '-14deg', delay: '0ms' },
-  { clip: 'polygon(34% 0%, 68% 0%, 54% 38%, 22% 44%)', tx: '12px', ty: '-48px', rot: '10deg', delay: '25ms' },
-  { clip: 'polygon(68% 0%, 100% 0%, 100% 36%, 54% 38%)', tx: '48px', ty: '-32px', rot: '16deg', delay: '15ms' },
-  { clip: 'polygon(0% 32%, 22% 44%, 28% 72%, 0% 68%)', tx: '-52px', ty: '8px', rot: '-12deg', delay: '35ms' },
-  { clip: 'polygon(22% 44%, 54% 38%, 48% 70%, 28% 72%)', tx: '-10px', ty: '24px', rot: '8deg', delay: '10ms' },
-  { clip: 'polygon(54% 38%, 100% 36%, 76% 68%, 48% 70%)', tx: '38px', ty: '14px', rot: '-9deg', delay: '30ms' },
-  { clip: 'polygon(100% 36%, 100% 74%, 76% 68%)', tx: '54px', ty: '28px', rot: '18deg', delay: '45ms' },
-  { clip: 'polygon(0% 68%, 28% 72%, 32% 100%, 0% 100%)', tx: '-38px', ty: '44px', rot: '-15deg', delay: '20ms' },
-  { clip: 'polygon(28% 72%, 48% 70%, 66% 100%, 32% 100%)', tx: '6px', ty: '52px', rot: '11deg', delay: '40ms' },
-  { clip: 'polygon(48% 70%, 76% 68%, 100% 100%, 66% 100%)', tx: '34px', ty: '48px', rot: '-13deg', delay: '15ms' },
-  { clip: 'polygon(76% 68%, 100% 74%, 100% 100%)', tx: '50px', ty: '42px', rot: '19deg', delay: '30ms' },
+  { clip: 'polygon(0% 0%, 28% 0%, 18% 36%, 0% 26%)', tx: '-48px', ty: '-40px', rx: '14deg', ry: '-18deg', rot: '-16deg', delay: '0ms' },
+  { clip: 'polygon(28% 0%, 56% 0%, 48% 34%, 18% 36%)', tx: '-8px', ty: '-54px', rx: '18deg', ry: '10deg', rot: '11deg', delay: '20ms' },
+  { clip: 'polygon(56% 0%, 82% 0%, 70% 38%, 48% 34%)', tx: '24px', ty: '-48px', rx: '-12deg', ry: '16deg', rot: '-10deg', delay: '10ms' },
+  { clip: 'polygon(82% 0%, 100% 0%, 100% 34%, 70% 38%)', tx: '56px', ty: '-36px', rx: '16deg', ry: '22deg', rot: '18deg', delay: '30ms' },
+  { clip: 'polygon(0% 26%, 18% 36%, 24% 68%, 0% 62%)', tx: '-58px', ty: '6px', rx: '-10deg', ry: '-20deg', rot: '-14deg', delay: '25ms' },
+  { clip: 'polygon(18% 36%, 48% 34%, 44% 66%, 24% 68%)', tx: '-16px', ty: '18px', rx: '12deg', ry: '-12deg', rot: '9deg', delay: '5ms' },
+  { clip: 'polygon(48% 34%, 70% 38%, 68% 68%, 44% 66%)', tx: '18px', ty: '22px', rx: '-16deg', ry: '14deg', rot: '-12deg', delay: '15ms' },
+  { clip: 'polygon(70% 38%, 100% 34%, 100% 70%, 68% 68%)', tx: '58px', ty: '12px', rx: '14deg', ry: '18deg', rot: '16deg', delay: '35ms' },
+  { clip: 'polygon(0% 62%, 24% 68%, 30% 100%, 0% 100%)', tx: '-44px', ty: '48px', rx: '-18deg', ry: '-14deg', rot: '-17deg', delay: '20ms' },
+  { clip: 'polygon(24% 68%, 44% 66%, 54% 100%, 30% 100%)', tx: '-6px', ty: '56px', rx: '-14deg', ry: '10deg', rot: '12deg', delay: '40ms' },
+  { clip: 'polygon(44% 66%, 68% 68%, 78% 100%, 54% 100%)', tx: '28px', ty: '52px', rx: '12deg', ry: '16deg', rot: '-14deg', delay: '12ms' },
+  { clip: 'polygon(68% 68%, 100% 70%, 100% 100%, 78% 100%)', tx: '54px', ty: '46px', rx: '-16deg', ry: '20deg', rot: '19deg', delay: '28ms' },
 ];
 
 export function GlassShatterLayer({ shatterKey }: GlassShatterLayerProps) {
@@ -21,6 +22,7 @@ export function GlassShatterLayer({ shatterKey }: GlassShatterLayerProps) {
 
   return (
     <div key={shatterKey} className="glass-shatter-overlay" aria-hidden="true">
+      <span className="glass-impact-ring" />
       {SHARDS.map((shard, index) => (
         <span
           key={index}
@@ -30,6 +32,8 @@ export function GlassShatterLayer({ shatterKey }: GlassShatterLayerProps) {
               clipPath: shard.clip,
               '--tx': shard.tx,
               '--ty': shard.ty,
+              '--rx': shard.rx,
+              '--ry': shard.ry,
               '--rot': shard.rot,
               animationDelay: shard.delay,
             } as React.CSSProperties
